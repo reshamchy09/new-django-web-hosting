@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create Static Website - MeroHosting{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">
+                        <i class="fas fa-globe me-2"></i>Create New Static Website
+                    </h4>
+                    <a href="{% url 'static_websites_dashboard' %}" class="btn btn-light btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                    </a>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data" id="createWebsiteForm">
+                        {% csrf_token %}
+                        
+                        <!-- Project Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fas fa-project-diagram me-2"></i>Project Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="project_name" class="form-label">Project Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="project_name" name="project_name" 
+                                       placeholder="My Awesome Website" required minlength="3">
+                                <small class="form-text text-muted">Minimum 3 characters</small>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="subdomain" class="form-label">Subdomain <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="subdomain" name="subdomain" 
+                                           placeholder="mywebsite" required minlength="3" pattern="[a-z0-9-]+">
+                                    <span class="input-group-text">.samitchaudhary.com.np</span>
+                                </div>
+                                <small class="form-text text-muted">Lowercase letters, numbers, and hyphens only</small>
+                            </div>
+                        </div>
+
+                        <!-- Client Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fas fa-user-tie me-2"></i>Client Information
+                                </h5>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="client_name" class="form-label">Client Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="client_name" name="client_name" 
+                                       placeholder="John Doe" required minlength="2">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="client_phone" class="form-label">Client Phone <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="client_phone" name="client_phone" 
+                                       placeholder="+977-9812345678" required minlength="7">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="client_email" class="form-label">Client Email</label>
+                                <input type="email" class="form-control" id="client_email" name="client_email" 
+                                       placeholder="client@example.com">
+                                <small class="form-text text-muted">Optional</small>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="client_address" class="form-label">Client Address <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="client_address" name="client_address" 
+                                          rows="2" placeholder="Street, City, Country" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Source Configuration -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fas fa-code-branch me-2"></i>Source Configuration
+                                </h5>
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label class="form-label">Source Type <span class="text-danger">*</span></label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check form-check-inline p-3 border rounded w-100">
+                                            <input class="form-check-input" type="radio" name="source_type" 
+                                                   id="source_github" value="github" checked>
+                                            <label class="form-check-label w-100" for="source_github">
+                                                <i class="fab fa-github fa-2x d-block mb-2"></i>
+                                                <strong>GitHub Repository</strong>
+                                                <p class="mb-0 small text-muted">Deploy from GitHub repository</p>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check form-check-inline p-3 border rounded w-100">
+                                            <input class="form-check-input" type="radio" name="source_type" 
+                                                   id="source_zip" value="zip">
+                                            <label class="form-check-label w-100" for="source_zip">
+                                                <i class="fas fa-file-archive fa-2x d-block mb-2"></i>
+                                                <strong>ZIP File Upload</strong>
+                                                <p class="mb-0 small text-muted">Upload a ZIP file (max 100MB)</p>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 mb-3" id="github_section">
+                                <label for="github_url" class="form-label">GitHub Repository URL <span class="text-danger">*</span></label>
+                                <input type="url" class="form-control" id="github_url" name="github_url" 
+                                       placeholder="https://github.com/username/repository">
+                                <small class="form-text text-muted">
+                                    <i class="fas fa-info-circle"></i> Example: https://github.com/yourusername/your-repo
+                                </small>
+                            </div>
+                            
+                            <div class="col-12 mb-3" id="zip_section" style="display: none;">
+                                <label for="zip_file" class="form-label">Upload ZIP File <span class="text-danger">*</span></label>
+                                <input type="file" class="form-control" id="zip_file" name="zip_file" accept=".zip">
+                                <small class="form-text text-muted">
+                                    <i class="fas fa-info-circle"></i> Maximum file size: 100MB. Must be a .zip file
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Duration Selection -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="border-bottom pb-2 mb-3">
+                                    <i class="fas fa-calendar-alt me-2"></i>Subscription Duration
+                                </h5>
+                            </div>
+                            
+                            <div class="col-12 mb-3">
+                                <label for="duration" class="form-label">Select Duration <span class="text-danger">*</span></label>
+                                <select class="form-select" id="duration" name="duration" required>
+                                    <option value="">Choose duration...</option>
+                                    {% for value, label in duration_choices %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="{% url 'static_websites_dashboard' %}" class="btn btn-secondary">
+                                        <i class="fas fa-times me-1"></i>Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-rocket me-1"></i>Create & Deploy Website
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sourceGithub = document.getElementById('source_github');
+    const sourceZip = document.getElementById('source_zip');
+    const githubSection = document.getElementById('github_section');
+    const zipSection = document.getElementById('zip_section');
+    const githubUrl = document.getElementById('github_url');
+    const zipFile = document.getElementById('zip_file');
+    
+    // Toggle source sections
+    function toggleSourceSections() {
+        if (sourceGithub.checked) {
+            githubSection.style.display = 'block';
+            zipSection.style.display = 'none';
+            githubUrl.required = true;
+            zipFile.required = false;
+        } else {
+            githubSection.style.display = 'none';
+            zipSection.style.display = 'block';
+            githubUrl.required = false;
+            zipFile.required = true;
+        }
+    }
+    
+    sourceGithub.addEventListener('change', toggleSourceSections);
+    sourceZip.addEventListener('change', toggleSourceSections);
+    
+    // Auto-generate subdomain from project name
+    const projectName = document.getElementById('project_name');
+    const subdomain = document.getElementById('subdomain');
+    
+    projectName.addEventListener('input', function() {
+        if (!subdomain.value) {
+            const slug = this.value
+                .toLowerCase()
+                .replace(/[^a-z0-9-]/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            subdomain.value = slug;
+        }
+    });
+    
+    // Form validation
+    const form = document.getElementById('createWebsiteForm');
+    form.addEventListener('submit', function(e) {
+        const subdomainValue = subdomain.value;
+        const reserved = ['www', 'api', 'admin', 'mail', 'ftp', 'blog', 'shop', 'store', 'app', 'static'];
+        
+        if (reserved.includes(subdomainValue)) {
+            e.preventDefault();
+            alert('This subdomain is reserved. Please choose another one.');
+            subdomain.focus();
+            return false;
+        }
+        
+        if (sourceGithub.checked && !githubUrl.value) {
+            e.preventDefault();
+            alert('Please enter a GitHub repository URL');
+            githubUrl.focus();
+            return false;
+        }
+        
+        if (sourceZip.checked && !zipFile.value) {
+            e.preventDefault();
+            alert('Please select a ZIP file to upload');
+            zipFile.focus();
+            return false;
+        }
+    });
+});
+</script>
+
+<style>
+.form-check-input:checked ~ .form-check-label {
+    background-color: #e7f3ff;
+}
+
+.form-check-inline {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-check-inline:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+}
+
+.border-bottom {
+    border-color: #dee2e6 !important;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Static Websites Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mt-4">Static Websites</h1>
+        <a href="{% url 'create_static_website' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Create New Website
+        </a>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if websites %}
+        <div class="row">
+            {% for website in websites %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">{{ website.project_name }}</h5>
+                            <span class="badge 
+                                {% if website.status == 'active' %}bg-success
+                                {% elif website.status == 'pending' %}bg-warning
+                                {% elif website.status == 'processing' %}bg-info
+                                {% elif website.status == 'failed' %}bg-danger
+                                {% elif website.status == 'disabled' %}bg-secondary
+                                {% elif website.status == 'expired' %}bg-dark
+                                {% endif %}">
+                                {{ website.get_status_display }}
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                <i class="fas fa-globe"></i> {{ website.subdomain }}.merohosting.com
+                            </h6>
+                            
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-user"></i> Client: {{ website.client_name }}
+                                </small>
+                            </div>
+                            
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-code-branch"></i> 
+                                    {% if website.source_type == 'github' %}
+                                        GitHub
+                                    {% else %}
+                                        ZIP Upload
+                                    {% endif %}
+                                </small>
+                            </div>
+                            
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar"></i> Created: {{ website.created_at|date:"M d, Y" }}
+                                </small>
+                            </div>
+                            
+                            <div class="mb-2">
+                                <small class="{% if website.days_remaining < 7 %}text-danger{% else %}text-muted{% endif %}">
+                                    <i class="fas fa-clock"></i> 
+                                    {% if website.is_expired %}
+                                        Expired
+                                    {% else %}
+                                        Expires in {{ website.days_remaining }} days
+                                    {% endif %}
+                                </small>
+                            </div>
+
+                            {% if website.status == 'active' and website.can_access %}
+                                <a href="{{ website.full_url }}" target="_blank" class="btn btn-sm btn-outline-primary w-100 mb-2">
+                                    <i class="fas fa-external-link-alt"></i> Visit Site
+                                </a>
+                            {% endif %}
+                        </div>
+                        <div class="card-footer">
+                            <a href="{% url 'static_website_detail' website.id %}" class="btn btn-sm btn-info w-100">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card shadow-sm">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-globe fa-4x text-muted mb-3"></i>
+                <h4>No Static Websites Yet</h4>
+                <p class="text-muted">Create your first static website to get started</p>
+                <a href="{% url 'create_static_website' %}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Create Website
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

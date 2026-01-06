@@ -1,0 +1,356 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Upgrade Subscription - MeroHosting{% endblock %}
+
+{% block extra_css %}
+<style>
+    .upgrade-container {
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .upgrade-header {
+        text-align: center;
+        color: #333;
+        margin-bottom: 50px;
+        padding-top: 30px;
+    }
+
+    .upgrade-header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        color: #667eea;
+    }
+
+    .upgrade-header p {
+        font-size: 1.2em;
+        color: #666;
+    }
+
+    .current-plan {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 2px solid #667eea;
+    }
+
+    .current-plan h2 {
+        color: #667eea;
+        margin-bottom: 15px;
+    }
+
+    .plan-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .plan-detail {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .plan-detail strong {
+        display: block;
+        color: #666;
+        margin-bottom: 5px;
+        font-size: 0.9em;
+    }
+
+    .plan-detail span {
+        display: block;
+        font-size: 1.3em;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .expired-badge {
+        background: #ff4757;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .active-badge {
+        background: #2ecc71;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .plan-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .plan-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .plan-card.recommended::before {
+        content: 'RECOMMENDED';
+        position: absolute;
+        top: 20px;
+        right: -35px;
+        background: #ffd700;
+        color: #333;
+        padding: 5px 40px;
+        transform: rotate(45deg);
+        font-weight: 700;
+        font-size: 0.75em;
+        letter-spacing: 1px;
+    }
+
+    .plan-header {
+        text-align: center;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .plan-name {
+        font-size: 1.8em;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .plan-card.free .plan-name { color: #95a5a6; }
+    .plan-card.basic .plan-name { color: #3498db; }
+    .plan-card.pro .plan-name { color: #9b59b6; }
+    .plan-card.enterprise .plan-name { color: #e74c3c; }
+
+    .plan-duration {
+        font-size: 1.1em;
+        color: #666;
+        margin-bottom: 15px;
+    }
+
+    .plan-price {
+        font-size: 2.5em;
+        font-weight: 800;
+        color: #333;
+    }
+
+    .plan-price small {
+        font-size: 0.4em;
+        color: #999;
+    }
+
+    .plan-features {
+        list-style: none;
+        margin: 25px 0;
+        padding: 0;
+    }
+
+    .plan-features li {
+        padding: 12px 0;
+        color: #555;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+    }
+
+    .plan-features li::before {
+        content: '✓';
+        color: #2ecc71;
+        font-weight: bold;
+        margin-right: 10px;
+        font-size: 1.2em;
+    }
+
+    .plan-features li:last-child {
+        border-bottom: none;
+    }
+
+    .max-projects {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .upgrade-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .upgrade-btn:not(.current):hover {
+        transform: scale(1.05);
+    }
+
+    .upgrade-btn.free {
+        background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        color: white;
+    }
+
+    .upgrade-btn.basic {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+    }
+
+    .upgrade-btn.pro {
+        background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        color: white;
+    }
+
+    .upgrade-btn.enterprise {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+    }
+
+    .upgrade-btn.current {
+        background: #ecf0f1;
+        color: #95a5a6;
+        cursor: not-allowed;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #667eea;
+        text-decoration: none;
+        padding: 12px 30px;
+        background: white;
+        border-radius: 8px;
+        transition: all 0.3s;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        font-weight: 600;
+    }
+
+    .back-link:hover {
+        background: #667eea;
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    @media (max-width: 768px) {
+        .upgrade-header h1 {
+            font-size: 2em;
+        }
+
+        .plan-info {
+            flex-direction: column;
+        }
+
+        .plans-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="upgrade-container">
+    <div class="container">
+        <a href="{% url 'dashboard' %}" class="back-link">← Back to Dashboard</a>
+
+        <div class="upgrade-header">
+            <h1>Upgrade Your Subscription</h1>
+            <p>Choose the perfect plan for your hosting needs</p>
+        </div>
+
+        {% if user_subscription %}
+        <div class="current-plan">
+            <h2>Your Current Plan</h2>
+            <div class="plan-info">
+                <div class="plan-detail">
+                    <strong>Plan</strong>
+                    <span>{{ user_subscription.plan.get_plan_name_display }} - {{ user_subscription.plan.get_duration_display }}</span>
+                </div>
+                <div class="plan-detail">
+                    <strong>Started</strong>
+                    <span>{{ user_subscription.started_at|date:"M d, Y" }}</span>
+                </div>
+                <div class="plan-detail">
+                    <strong>Expires</strong>
+                    <span>{{ user_subscription.expires_at|date:"M d, Y" }}</span>
+                </div>
+                <div class="plan-detail">
+                    <strong>Status</strong>
+                    {% if user_subscription.is_expired %}
+                    <span class="expired-badge">Expired</span>
+                    {% else %}
+                    <span class="active-badge">Active</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="plans-grid">
+            {% for subscription in subscriptions %}
+            <div class="plan-card {{ subscription.plan_name }} {% if subscription.plan_name == 'pro' %}recommended{% endif %}">
+                <div class="plan-header">
+                    <div class="plan-name">{{ subscription.get_plan_name_display }}</div>
+                    <div class="plan-duration">{{ subscription.get_duration_display }}</div>
+                    <div class="plan-price">
+                        ${{ subscription.price }}
+                        <small>/{{ subscription.get_duration_display|lower }}</small>
+                    </div>
+                </div>
+
+                <div class="max-projects">
+                    {{ subscription.max_projects }} Project{% if subscription.max_projects != 1 %}s{% endif %}
+                </div>
+
+                <ul class="plan-features">
+                    {% for feature in subscription.features_list %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+
+                <form method="POST" action="{% url 'upgrade_subscription' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="subscription_id" value="{{ subscription.id }}">
+                    {% if user_subscription and user_subscription.plan.id == subscription.id %}
+                    <button type="button" class="upgrade-btn current {{ subscription.plan_name }}">
+                        Current Plan
+                    </button>
+                    {% else %}
+                    <button type="submit" class="upgrade-btn {{ subscription.plan_name }}">
+                        Upgrade Now
+                    </button>
+                    {% endif %}
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

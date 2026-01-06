@@ -1,0 +1,351 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ website.project_name }} - Static Website Details{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>
+                    <i class="fas fa-globe me-2"></i>{{ website.project_name }}
+                </h2>
+                <a href="{% url 'static_websites_dashboard' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Alert -->
+    {% if website.is_expired %}
+    <div class="alert alert-danger" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <strong>Expired!</strong> This website subscription has expired on {{ website.expires_at|date:"M d, Y" }}.
+        Please renew to reactivate.
+    </div>
+    {% elif website.days_remaining <= 7 %}
+    <div class="alert alert-warning" role="alert">
+        <i class="fas fa-clock me-2"></i>
+        <strong>Expiring Soon!</strong> This website will expire in {{ website.days_remaining }} day{{ website.days_remaining|pluralize }}.
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <!-- Website Status Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Website Status</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <strong>Status:</strong>
+                            {% if website.status == 'active' %}
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle"></i> Active
+                                </span>
+                            {% elif website.status == 'pending' %}
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-clock"></i> Pending
+                                </span>
+                            {% elif website.status == 'processing' %}
+                                <span class="badge bg-info">
+                                    <i class="fas fa-spinner"></i> Processing
+                                </span>
+                            {% elif website.status == 'disabled' %}
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-pause-circle"></i> Disabled
+                                </span>
+                            {% elif website.status == 'expired' %}
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-times-circle"></i> Expired
+                                </span>
+                            {% elif website.status == 'failed' %}
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-exclamation-triangle"></i> Failed
+                                </span>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <strong>Website URL:</strong><br>
+                            <a href="{{ website.full_url }}" target="_blank" class="text-primary">
+                                {{ website.full_url }} <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <strong>Created:</strong><br>
+                            {{ website.created_at|date:"M d, Y H:i" }}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <strong>Expires:</strong><br>
+                            {{ website.expires_at|date:"M d, Y H:i" }}
+                            {% if website.days_remaining > 0 %}
+                                <small class="text-muted">({{ website.days_remaining }} days remaining)</small>
+                            {% endif %}
+                        </div>
+                        
+                        {% if website.deployed_at %}
+                        <div class="col-md-6 mb-3">
+                            <strong>Last Deployed:</strong><br>
+                            {{ website.deployed_at|date:"M d, Y H:i" }}
+                        </div>
+                        {% endif %}
+                        
+                        {% if website.last_accessed %}
+                        <div class="col-md-6 mb-3">
+                            <strong>Last Accessed:</strong><br>
+                            {{ website.last_accessed|date:"M d, Y H:i" }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Source Information Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-code-branch me-2"></i>Source Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <strong>Source Type:</strong><br>
+                            {% if website.source_type == 'github' %}
+                                <i class="fab fa-github"></i> GitHub Repository
+                            {% else %}
+                                <i class="fas fa-file-archive"></i> ZIP File Upload
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-12 mb-3">
+                            <strong>Source:</strong><br>
+                            {% if website.source_type == 'github' %}
+                                <a href="{{ website.github_url }}" target="_blank" class="text-primary">
+                                    {{ website.github_url }} <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            {% else %}
+                                <span class="text-muted">{{ website.zip_file.name }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deployment Log Card -->
+            {% if website.deployment_log %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-terminal me-2"></i>Deployment Log</h5>
+                </div>
+                <div class="card-body">
+                    <pre class="bg-dark text-light p-3 rounded" style="max-height: 300px; overflow-y: auto;">{{ website.deployment_log }}</pre>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Client Information Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-user-tie me-2"></i>Client Information</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2">
+                        <strong>Name:</strong><br>
+                        {{ website.client_name }}
+                    </p>
+                    <p class="mb-2">
+                        <strong>Phone:</strong><br>
+                        <a href="tel:{{ website.client_phone }}">{{ website.client_phone }}</a>
+                    </p>
+                    {% if website.client_email %}
+                    <p class="mb-2">
+                        <strong>Email:</strong><br>
+                        <a href="mailto:{{ website.client_email }}">{{ website.client_email }}</a>
+                    </p>
+                    {% endif %}
+                    <p class="mb-0">
+                        <strong>Address:</strong><br>
+                        {{ website.client_address|linebreaks }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Actions Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-cog me-2"></i>Actions</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Toggle Enable/Disable -->
+                    {% if not website.is_expired %}
+                    <form method="post" action="{% url 'toggle_static_website' website.id %}" class="mb-2">
+                        {% csrf_token %}
+                        {% if website.is_manually_disabled %}
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="fas fa-play me-1"></i>Enable Website
+                            </button>
+                        {% else %}
+                            <button type="submit" class="btn btn-warning w-100">
+                                <i class="fas fa-pause me-1"></i>Disable Website
+                            </button>
+                        {% endif %}
+                    </form>
+                    {% endif %}
+
+                    <!-- Redeploy Button -->
+                    {% if website.status == 'active' or website.status == 'failed' %}
+                    <form method="post" action="{% url 'redeploy_static_website' website.id %}" 
+                          onsubmit="return confirm('Are you sure you want to redeploy this website? This will pull the latest changes from the source.');" 
+                          class="mb-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary w-100" 
+                                {% if website.is_expired or website.is_manually_disabled %}disabled{% endif %}>
+                            <i class="fas fa-redo me-1"></i>Redeploy
+                        </button>
+                    </form>
+                    {% endif %}
+
+                    <!-- Renew Button -->
+                    <button type="button" class="btn btn-info w-100 mb-2" data-bs-toggle="modal" data-bs-target="#renewModal">
+                        <i class="fas fa-sync-alt me-1"></i>Renew Subscription
+                    </button>
+
+                    <!-- Delete Button -->
+                    <a href="{% url 'delete_static_website' website.id %}" class="btn btn-danger w-100">
+                        <i class="fas fa-trash me-1"></i>Delete Website
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Copy Card -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-copy me-2"></i>Quick Copy</h5>
+                </div>
+                <div class="card-body">
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control" id="urlToCopy" value="{{ website.full_url }}" readonly>
+                        <button class="btn btn-outline-secondary" type="button" onclick="copyToClipboard('urlToCopy')">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <small class="text-muted">Click to copy website URL</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Renew Subscription Modal -->
+<div class="modal fade" id="renewModal" tabindex="-1" aria-labelledby="renewModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="renewModalLabel">
+                    <i class="fas fa-sync-alt me-2"></i>Renew Subscription
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="{% url 'renew_static_website' website.id %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Current expiry: <strong>{{ website.expires_at|date:"M d, Y" }}</strong>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="renew_duration" class="form-label">Select Duration <span class="text-danger">*</span></label>
+                        <select class="form-select" id="renew_duration" name="duration" required>
+                            <option value="">Choose duration...</option>
+                            {% for value, label in duration_choices %}
+                            <option value="{{ value }}" {% if value == website.duration %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-lightbulb me-1"></i>
+                        The new duration will be added to your current expiry date{% if website.is_expired %}, or from today if expired{% endif %}.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-info">
+                        <i class="fas fa-check me-1"></i>Renew Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(elementId) {
+    const element = document.getElementById(elementId);
+    element.select();
+    element.setSelectionRange(0, 99999); // For mobile devices
+    
+    navigator.clipboard.writeText(element.value).then(function() {
+        // Show success feedback
+        const button = element.nextElementSibling;
+        const originalHTML = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-check"></i>';
+        button.classList.add('btn-success');
+        button.classList.remove('btn-outline-secondary');
+        
+        setTimeout(function() {
+            button.innerHTML = originalHTML;
+            button.classList.remove('btn-success');
+            button.classList.add('btn-outline-secondary');
+        }, 2000);
+    }, function(err) {
+        console.error('Could not copy text: ', err);
+        alert('Failed to copy URL');
+    });
+}
+</script>
+
+<style>
+.badge {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+}
+
+pre {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+}
+
+.card {
+    border: none;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}

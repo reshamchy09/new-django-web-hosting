@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Project - {{ project.project_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-trash"></i> Confirm Project Deletion
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <p class="text-danger fw-bold">
+                        ⚠️ Warning: This action cannot be undone!
+                    </p>
+
+                    <p>
+                        Are you sure you want to permanently delete the project:
+                    </p>
+
+                    <h5 class="text-center text-dark my-3">
+                        "{{ project.project_name }}"
+                    </h5>
+
+                    <ul class="text-muted small">
+                        <li>Project container will be stopped</li>
+                        <li>All deployed files will be removed</li>
+                        <li>Project data will be deleted permanently</li>
+                    </ul>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash-fill"></i> Delete Project
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

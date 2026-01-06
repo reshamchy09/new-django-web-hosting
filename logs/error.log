@@ -1,0 +1,393 @@
+ERROR 2026-01-05 15:07:01,964 log Internal Server Error: /project/5f1e5a7e-af84-4c39-931e-c53ca7941bdc/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 308, in project_detail
+    project.save(update_fields=['last_accessed'])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\db\models\base.py", line 851, in save
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: The following fields do not exist in this model, are m2m fields, primary keys, or are non-concrete fields: last_accessed
+ERROR 2026-01-05 15:07:13,336 log Internal Server Error: /project/5f1e5a7e-af84-4c39-931e-c53ca7941bdc/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 308, in project_detail
+    project.save(update_fields=['last_accessed'])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\db\models\base.py", line 851, in save
+    raise ValueError(
+    ...<3 lines>...
+    )
+ValueError: The following fields do not exist in this model, are m2m fields, primary keys, or are non-concrete fields: last_accessed
+ERROR 2026-01-05 15:07:18,269 log Internal Server Error: /create-project/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 200, in create_project
+    if not request.user.profile.can_create_project():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:10:45,282 log Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 129, in login_view
+    attempts = cache.get(login_key, 0)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 188, in get
+    return self._cache.get(key, default)
+           ^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\functional.py", line 47, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 173, in _cache
+    return self._class(self._servers, **self._options)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 40, in __init__
+    import redis
+ModuleNotFoundError: No module named 'redis'
+ERROR 2026-01-05 15:11:45,799 log Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 2596, in get_connection
+    connection = self._available_connections.pop()
+IndexError: pop from empty list
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 129, in login_view
+    attempts = cache.get(login_key, 0)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 188, in get
+    return self._cache.get(key, default)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 100, in get
+    value = client.get(key)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\commands\core.py", line 1923, in get
+    return self.execute_command("GET", name, keys=[name])
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\client.py", line 657, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\client.py", line 663, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\utils.py", line 196, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 2598, in get_connection
+    connection = self.make_connection()
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 2648, in make_connection
+    return self.connection_class(**kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 1255, in __init__
+    super().__init__(**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+TypeError: AbstractConnection.__init__() got an unexpected keyword argument 'CLIENT_CLASS'
+ERROR 2026-01-05 15:12:00,113 log Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 2596, in get_connection
+    connection = self._available_connections.pop()
+IndexError: pop from empty list
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 129, in login_view
+    attempts = cache.get(login_key, 0)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 188, in get
+    return self._cache.get(key, default)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 100, in get
+    value = client.get(key)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\commands\core.py", line 1923, in get
+    return self.execute_command("GET", name, keys=[name])
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\client.py", line 657, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\client.py", line 663, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\utils.py", line 196, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 2598, in get_connection
+    connection = self.make_connection()
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 2648, in make_connection
+    return self.connection_class(**kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 1255, in __init__
+    super().__init__(**kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+TypeError: AbstractConnection.__init__() got an unexpected keyword argument 'CLIENT_CLASS'
+ERROR 2026-01-05 15:13:11,035 log Internal Server Error: /login/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 855, in connect_check_health
+    sock = self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect(error)
+    )
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\retry.py", line 116, in call_with_retry
+    return do()
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 856, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ~~~~~~~~~~~~~^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 1306, in _connect
+    raise err
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 1290, in _connect
+    sock.connect(socket_address)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 129, in login_view
+    attempts = cache.get(login_key, 0)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 188, in get
+    return self._cache.get(key, default)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\cache\backends\redis.py", line 100, in get
+    value = client.get(key)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\commands\core.py", line 1923, in get
+    return self.execute_command("GET", name, keys=[name])
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\client.py", line 657, in execute_command
+    return self._execute_command(*args, **options)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\client.py", line 663, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\utils.py", line 196, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 2603, in get_connection
+    connection.connect()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 846, in connect
+    self.connect_check_health(check_health=True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\redis\connection.py", line 863, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 10061 connecting to 127.0.0.1:6379. No connection could be made because the target machine actively refused it.
+ERROR 2026-01-05 15:13:55,603 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:20,943 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:21,782 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:22,511 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:22,756 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:22,978 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:23,171 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:23,340 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:23,528 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:23,792 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:23,993 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:24,246 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 15:15:24,400 log Internal Server Error: /dashboard/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 185, in dashboard
+    'can_create': request.user.profile.can_create_project(),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Profile' object has no attribute 'can_create_project'
+ERROR 2026-01-05 16:34:44,055 log Internal Server Error: /project/68970f70-1175-4ec4-8b07-e815b94c17da/delete/
+Traceback (most recent call last):
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\core\handlers\base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\contrib\auth\decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\utgs0\Desktop\web hosting platform\app\views.py", line 533, in delete_project
+    return render(request, 'project_confirm_delete.html', {'project': project})
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\template\loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "C:\Users\utgs0\Desktop\web hosting platform\myvenv\Lib\site-packages\django\template\loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: project_confirm_delete.html

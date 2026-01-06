@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <div class="container text-center py-5">
+        <h1 class="display-4 fw-bold mb-4">Deploy Django Projects in Minutes</h1>
+        <p class="lead mb-4">The easiest way to host your Django applications with automatic subdomain routing</p>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="btn btn-light btn-lg me-2">
+                <i class="bi bi-grid"></i> Go to Dashboard
+            </a>
+            <a href="{% url 'create_project' %}" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-plus-circle"></i> Deploy New Project
+            </a>
+        {% else %}
+            <a href="{% url 'signup' %}" class="btn btn-light btn-lg me-2">
+                <i class="bi bi-person-plus"></i> Get Started Free
+            </a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container my-5 py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold">Why Choose Our Platform?</h2>
+        <p class="lead text-muted">Everything you need to deploy and manage Django applications</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-lightning-charge" style="font-size: 3rem; color: #667eea;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Lightning Fast</h4>
+                    <p class="text-muted">Deploy your projects in minutes with automated setup and configuration. No manual server setup required.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-shield-check" style="font-size: 3rem; color: #28a745;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Secure & Reliable</h4>
+                    <p class="text-muted">Your applications are hosted with enterprise-grade security, isolated containers, and 99.9% uptime.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="bi bi-gear-wide-connected" style="font-size: 3rem; color: #764ba2;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Easy Management</h4>
+                    <p class="text-muted">Intuitive dashboard to manage all your deployed projects, sync from GitHub, and monitor resources.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="bg-light py-5">
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">How It Works</h2>
+            <p class="lead text-muted">Get your Django project live in 3 simple steps</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <h2 class="mb-0">1</h2>
+                    </div>
+                    <h4 class="fw-bold mb-3">Connect GitHub</h4>
+                    <p class="text-muted">Simply provide your GitHub repository URL. We support both public and private repositories.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <h2 class="mb-0">2</h2>
+                    </div>
+                    <h4 class="fw-bold mb-3">Auto Deploy</h4>
+                    <p class="text-muted">Our system automatically builds, configures, and deploys your Django project in a secure container.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="rounded-circle bg-info text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <h2 class="mb-0">3</h2>
+                    </div>
+                    <h4 class="fw-bold mb-3">Go Live</h4>
+                    <p class="text-muted">Your project is live on your custom subdomain. Manage, sync, and scale from your dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features List Section -->
+<div class="container my-5 py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold">Platform Features</h2>
+        <p class="lead text-muted">Everything you need for production Django hosting</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 1.5rem;"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="fw-bold">Automatic GitHub Sync</h5>
+                    <p class="text-muted">Push code to GitHub and deploy with one click. Keep your projects always up-to-date.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 1.5rem;"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="fw-bold">Custom Subdomains</h5>
+                    <p class="text-muted">Each project gets its own subdomain with automatic SSL certificates.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 1.5rem;"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="fw-bold">Docker Containers</h5>
+                    <p class="text-muted">Isolated, secure containers with resource limits for optimal performance.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 1.5rem;"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="fw-bold">Real-time Monitoring</h5>
+                    <p class="text-muted">Monitor CPU, memory usage, and logs from your dashboard.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 1.5rem;"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="fw-bold">Static Files & Media</h5>
+                    <p class="text-muted">Automatic static file collection with WhiteNoise integration.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 1.5rem;"></i>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="fw-bold">One-Click Restart</h5>
+                    <p class="text-muted">Restart, stop, or disable projects instantly from the dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <div class="container text-center py-5">
+        <h2 class="display-5 fw-bold mb-4">Ready to Deploy Your Django Project?</h2>
+        <p class="lead mb-4">Join thousands of developers hosting their Django applications with us</p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'signup' %}" class="btn btn-light btn-lg px-5">
+                Get Started Now - It's Free
+            </a>
+        {% else %}
+            <a href="{% url 'create_project' %}" class="btn btn-light btn-lg px-5">
+                Deploy Your First Project
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

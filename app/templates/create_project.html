@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block title %}Create New Project - MeroHosting{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Deploy New Project</h4>
+                </div>
+                <div class="card-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        <!-- Client Information Section -->
+                        <div class="mb-4">
+                            <h5 class="text-primary border-bottom pb-2">
+                                <i class="bi bi-person-badge"></i> Client Information
+                            </h5>
+                            
+                            <div class="mb-3">
+                                <label for="client_name" class="form-label">
+                                    <i class="bi bi-person"></i> Client Name *
+                                </label>
+                                <input type="text" class="form-control" id="client_name" 
+                                       name="client_name" placeholder="John Doe" required>
+                                <small class="form-text text-muted">Full name of the client</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="client_address" class="form-label">
+                                    <i class="bi bi-geo-alt"></i> Client Address *
+                                </label>
+                                <textarea class="form-control" id="client_address" 
+                                          name="client_address" rows="2" 
+                                          placeholder="123 Main Street, City, State" required></textarea>
+                                <small class="form-text text-muted">Complete address of the client</small>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="client_phone" class="form-label">
+                                        <i class="bi bi-telephone"></i> Client Phone *
+                                    </label>
+                                    <input type="tel" class="form-control" id="client_phone" 
+                                           name="client_phone" placeholder="+1-234-567-8900" required>
+                                    <small class="form-text text-muted">Contact number</small>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="client_email" class="form-label">
+                                        <i class="bi bi-envelope"></i> Client Email (Optional)
+                                    </label>
+                                    <input type="email" class="form-control" id="client_email" 
+                                           name="client_email" placeholder="client@example.com">
+                                    <small class="form-text text-muted">Email address</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project Information Section -->
+                        <div class="mb-4">
+                            <h5 class="text-primary border-bottom pb-2">
+                                <i class="bi bi-folder"></i> Project Information
+                            </h5>
+                            
+                            <div class="mb-3">
+                                <label for="project_name" class="form-label">
+                                    <i class="bi bi-file-text"></i> Project Name *
+                                </label>
+                                <input type="text" class="form-control" id="project_name" 
+                                       name="project_name" placeholder="My Awesome Project" required>
+                                <small class="form-text text-muted">Give your project a memorable name</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="github_url" class="form-label">
+                                    <i class="bi bi-github"></i> GitHub Repository URL *
+                                </label>
+                                <input type="url" class="form-control" id="github_url" 
+                                       name="github_url" 
+                                       placeholder="https://github.com/username/repo" required>
+                                <small class="form-text text-muted">
+                                    Make sure the repository is public
+                                </small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="subdomain" class="form-label">
+                                    <i class="bi bi-link-45deg"></i> Subdomain *
+                                </label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="subdomain" 
+                                           name="subdomain" pattern="[a-z0-9-]+" 
+                                           placeholder="myproject" required>
+                                    <span class="input-group-text">.samitchaudhary.com.np</span>
+                                </div>
+                                <small class="form-text text-muted">
+                                    Only lowercase letters, numbers, and hyphens
+                                </small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="subscription_plan" class="form-label">
+                                    <i class="bi bi-star"></i> Subscription Duration *
+                                </label>
+                                <select class="form-select" id="subscription_plan" name="subscription_plan" required>
+                                    <option value="">Select duration...</option>
+                                    {% for subscription in subscriptions %}
+                                    <option value="{{ subscription.id }}">
+                                        {{ subscription.get_plan_name_display }} - {{ subscription.get_duration_display }}
+                                        {% if subscription.price > 0 %}
+                                            (${{ subscription.price }})
+                                        {% else %}
+                                            (Free)
+                                        {% endif %}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                <small class="form-text text-muted">
+                                    Select how long this project will be active
+                                </small>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-rocket"></i> Deploy Project
+                            </button>
+                            <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Requirements Info -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="bi bi-clipboard-check"></i> Project Requirements</h6>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2">Your Django project must include:</p>
+                    <ul class="mb-0">
+                        <li><code>requirements.txt</code> - Python dependencies</li>
+                        <li><code>manage.py</code> - Django management script</li>
+                        <li>Proper Django project structure with settings.py</li>
+                        <li>Database configuration (SQLite is fine for testing)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.input-group-text {
+    background-color: #e9ecef;
+    font-weight: 500;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.text-primary {
+    color: #0d6efd !important;
+}
+
+.border-bottom {
+    border-bottom: 2px solid #dee2e6 !important;
+}
+
+h5 {
+    margin-top: 1rem;
+}
+</style>
+{% endblock %}
